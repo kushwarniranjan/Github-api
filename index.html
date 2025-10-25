@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>noobProgrammerFriend GitHub Profile Explorer</title>
+    <link rel="stylesheet" href="api.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🚀noobFamilyprogrammer GitHub Profile Explorer</h1>
+
+      <div class="search-section">
+        <h3 style="margin-bottom: 20px; color: var(--color-text)">
+          My Friends
+        </h3>
+        <div
+          id="friendsGrid"
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+          "
+        ></div>
+
+        <h3 style="margin-bottom: 20px; color: var(--color-text)">
+          Search Other Users
+        </h3>
+
+        <div class="search-box">
+          <input
+            type="text"
+            id="usernameInput"
+            placeholder="Enter GitHub username (e.g., octocat)"
+            value=""
+          />
+          <button onclick="searchUser()" id="searchBtn">Search</button>
+        </div>
+        <p style="color: var(--color-text-secondary); font-size: 0.9em">
+          💡 Try searching: Rez, Gokul, Aman,Sanumaya,Niranjan or any GitHub
+          username
+        </p>
+      </div>
+
+      <div id="loading" class="loading" style="display: none">
+        Loading... ⏳
+      </div>
+
+      <div id="error" class="error" style="display: none"></div>
+
+      <div id="welcomeMessage" class="welcome-message">
+        <h2>👋 Welcome to GitHub Explorer</h2>
+        <p>
+          Click on a friend's photo above or search for any GitHub user to view
+          their profile and repositories
+        </p>
+      </div>
+
+      <div id="results">
+        <div class="profile-section">
+          <div class="profile-header">
+            <img id="avatar" class="avatar" src="" alt="Profile Avatar" />
+            <div class="profile-info">
+              <h2 id="name"></h2>
+              <div class="username" id="username"></div>
+              <div class="bio" id="bio"></div>
+              <div class="profile-links" id="links"></div>
+            </div>
+          </div>
+
+          <div class="profile-stats">
+            <div class="stat-card">
+              <div class="stat-number" id="repos">0</div>
+              <div class="stat-label">Repositories</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="followers">0</div>
+              <div class="stat-label">Followers</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="following">0</div>
+              <div class="stat-label">Following</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="gists">0</div>
+              <div class="stat-label">Gists</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="repos-section">
+          <h3>📚 Public Repositories</h3>
+          <div class="repos-grid" id="reposContainer"></div>
+        </div>
+      </div>
+    </div>
+    <script src="api.js"></script>
+  </body>
+</html>
